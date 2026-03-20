@@ -30,6 +30,13 @@ print_header() {
     echo ""
 }
 
+wait_for_user() {
+    echo ""
+    echo "--- Press ENTER to continue to the next section ---"
+    read -r
+    echo ""
+}
+
 show_pods() {
     echo "  --- Current pod status ---"
     kubectl -n "$NAMESPACE" get pods -l app=demo-app --no-headers \
@@ -66,6 +73,8 @@ done
 echo ""
 show_pods
 show_hpa
+
+wait_for_user
 
 # -----------------------------------------------
 # SCENARIO B: High rate - triggers scale-up
@@ -115,6 +124,8 @@ for i in $(seq 1 10); do
     sleep 0.3
 done
 
+wait_for_user
+
 # -----------------------------------------------
 # SCENARIO C: Cool down - scale back down
 # -----------------------------------------------
@@ -139,6 +150,8 @@ for i in $(seq 1 "$STEPS"); do
     fi
 done
 
+wait_for_user
+
 # -----------------------------------------------
 # Summary
 # -----------------------------------------------
@@ -152,4 +165,4 @@ echo "Inspect the ScaledObject:"
 echo "  kubectl -n $NAMESPACE describe scaledobject demo-app-scaler"
 echo "  kubectl -n $NAMESPACE get hpa"
 echo ""
-echo "To clean up: ./cleanup.sh"
+echo "To clean up: ./teardown.sh"

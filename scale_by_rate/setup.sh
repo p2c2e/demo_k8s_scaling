@@ -1,5 +1,5 @@
 #!/bin/bash
-# deploy.sh - Build image and deploy all resources to the cluster
+# setup.sh - Build image and deploy all resources to the cluster
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

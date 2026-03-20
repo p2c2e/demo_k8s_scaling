@@ -61,7 +61,7 @@ Uses a **gauge** (`http_requests_last_60s`) instead of a counter to avoid Promet
 ### 1. Deploy
 
 ```bash
-./deploy.sh
+./setup.sh
 ```
 
 This builds the Docker image, loads it into the cluster, and applies all K8s manifests (namespace, prometheus, app, nginx, KEDA ScaledObject).
@@ -83,7 +83,7 @@ Three scenarios run automatically:
 ### 3. Cleanup
 
 ```bash
-./cleanup.sh
+./teardown.sh
 ```
 
 ## Manual Inspection
@@ -115,6 +115,6 @@ kubectl -n scaling-demo port-forward svc/prometheus 9090:9090
 | `k8s/nginx.yaml` | Nginx ConfigMap + Deployment + NodePort Service |
 | `k8s/prometheus.yaml` | Prometheus with pod discovery, RBAC |
 | `k8s/scaledobject.yaml` | KEDA ScaledObject with Prometheus trigger |
-| `deploy.sh` | Build and deploy everything |
+| `setup.sh` | Build and deploy everything |
 | `demo.sh` | Curl-based demo with 3 scenarios |
-| `cleanup.sh` | Remove all resources |
+| `teardown.sh` | Remove all resources |

@@ -1,5 +1,5 @@
 #!/bin/bash
-# cleanup.sh - Remove all demo resources from the cluster
+# teardown.sh - Remove all demo resources from the cluster
 set -e
 
 NAMESPACE="scaling-demo"
