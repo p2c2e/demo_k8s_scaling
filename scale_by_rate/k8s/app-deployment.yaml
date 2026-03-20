@@ -19,6 +19,7 @@ spec:
         prometheus.io/port: "5000"
         prometheus.io/path: "/metrics"
     spec:
+      terminationGracePeriodSeconds: 35
       containers:
         - name: demo-app
           image: demo-app:latest
